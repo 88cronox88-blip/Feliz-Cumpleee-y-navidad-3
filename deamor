@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz cumpleaños mi niña especial ♡</title>
+
+<style>
+
+/* ==========================================
+   CONFIGURACIÓN GENERAL DE LA PÁGINA
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #ffe4ed;
+    font-family: Georgia, 'Times New Roman', serif;
+    overflow-x: hidden;
+    padding: 65px 20px;
+    position: relative;
+    color: #704653;
+}
+
+/* ==========================================
+   FONDO DE CORAZONES
+   ========================================== */
+
+.heart-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: #f5b5c9;
+    opacity: 0.65;
+    font-size: 22px;
+}
+
+/* Distribución de los corazones */
+
+.heart:nth-child(1) { top: 8%; left: 8%; font-size: 25px; }
+.heart:nth-child(2) { top: 18%; left: 85%; font-size: 32px; }
+.heart:nth-child(3) { top: 35%; left: 5%; font-size: 18px; }
+.heart:nth-child(4) { top: 55%; left: 92%; font-size: 28px; }
+.heart:nth-child(5) { top: 75%; left: 12%; font-size: 30px; }
+.heart:nth-child(6) { top: 88%; left: 78%; font-size: 20px; }
+.heart:nth-child(7) { top: 12%; left: 48%; font-size: 17px; }
+.heart:nth-child(8) { top: 68%; left: 48%; font-size: 24px; }
+.heart:nth-child(9) { top: 42%; left: 75%; font-size: 19px; }
+.heart:nth-child(10) { top: 92%; left: 35%; font-size: 27px; }
+.heart:nth-child(11) { top: 28%; left: 25%; font-size: 20px; }
+.heart:nth-child(12) { top: 80%; left: 90%; font-size: 18px; }
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+
+.page-container {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+    padding: 35px 0;
+}
+
+/* ==========================================
+   LA CARTA CENTRAL
+   ========================================== */
+
+.letter {
+    position: relative;
+    z-index: 2;
+    background: #fff8fa;
+    border: 1px solid #f4d4df;
+    border-radius: 8px;
+    padding: 65px 75px;
+    box-shadow:
+        0 15px 40px rgba(151, 78, 105, 0.15),
+        0 2px 8px rgba(151, 78, 105, 0.08);
+    min-height: 650px;
+}
+
+/* Decoración superior */
+
+.letter-decoration {
+    text-align: center;
+    color: #df91ae;
+    font-size: 24px;
+    letter-spacing: 12px;
+    margin-bottom: 25px;
+}
+
+/* Título */
+
+.letter h1 {
+    text-align: center;
+    font-size: 34px;
+    font-weight: normal;
+    color: #bd718e;
+    margin-bottom: 12px;
+}
+
+/* Subtítulo */
+
+.subtitle {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c99aaa;
+    margin-bottom: 40px;
+}
+
+/* Línea decorativa */
+
+.separator {
+    width: 70px;
+    height: 1px;
+    background: #e8b3c5;
+    margin: 0 auto 35px;
+}
+
+/* ==========================================
+   TEXTO PERSONALIZADO DE LA CARTA
+   ========================================== */
+
+.letter-content {
+    font-size: 17px;
+    line-height: 2;
+    color: #795461;
+    white-space: pre-line;
+}
+
+.letter-content p {
+    margin-bottom: 20px;
+}
+
+/* Despedida */
+
+.signature {
+    text-align: right;
+    margin-top: 40px;
+    font-size: 20px;
+    font-style: italic;
+    color: #c07895;
+}
+
+/* Corazón final */
+
+.final-heart {
+    text-align: center;
+    font-size: 25px;
+    color: #e49ab4;
+    margin-top: 35px;
+}
+
+/* ==========================================
+   STICKERS / IMÁGENES PNG
+   ========================================== */
+
+.sticker {
+    position: absolute;
+    width: 115px;
+    height: auto;
+    z-index: 5;
+    object-fit: contain;
+    filter: drop-shadow(2px 5px 5px rgba(90, 50, 60, 0.15));
+    pointer-events: none;
+}
+
+/* Posición de cada sticker */
+
+.sticker-1 {
+    top: -25px;
+    left: -65px;
+    transform: rotate(-12deg);
+}
+
+.sticker-2 {
+    top: 35px;
+    right: -65px;
+    transform: rotate(12deg);
+}
+
+.sticker-3 {
+    top: 260px;
+    left: -95px;
+    transform: rotate(8deg);
+}
+
+.sticker-4 {
+    top: 350px;
+    right: -90px;
+    transform: rotate(-10deg);
+}
+
+.sticker-5 {
+    bottom: -35px;
+    left: 5%;
+    transform: rotate(-8deg);
+}
+
+.sticker-6 {
+    bottom: -30px;
+    right: 5%;
+    transform: rotate(10deg);
+}
+
+.sticker-7 {
+    top: 140px;
+    right: -110px;
+    transform: rotate(15deg);
+}
+
+.sticker-8 {
+    top: 500px;
+    left: -105px;
+    transform: rotate(-15deg);
+}
+
+.sticker-9 {
+    top: -45px;
+    right: 25%;
+    transform: rotate(5deg);
+}
+
+.sticker-10 {
+    bottom: 140px;
+    right: -105px;
+    transform: rotate(-7deg);
+}
+
+/* ==========================================
+   PIE DE PÁGINA
+   ========================================== */
+
+.footer {
+    text-align: center;
+    margin-top: 55px;
+    color: #bd8297;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA MÓVILES
+   ========================================== */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 45px 17px;
+    }
+
+    .letter {
+        padding: 45px 25px;
+        min-height: auto;
+    }
+
+    .letter h1 {
+        font-size: 27px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .sticker {
+        width: 75px;
+    }
+
+    .sticker-1 {
+        left: -12px;
+        top: -35px;
+    }
+
+    .sticker-2 {
+        right: -10px;
+        top: 15px;
+    }
+
+    .sticker-3 {
+        left: -20px;
+        top: 280px;
+    }
+
+    .sticker-4 {
+        right: -15px;
+        top: 380px;
+    }
+
+    .sticker-5 {
+        left: 0;
+        bottom: -30px;
+    }
+
+    .sticker-6 {
+        right: 0;
+        bottom: -30px;
+    }
+
+    .sticker-7 {
+        right: -15px;
+        top: 160px;
+    }
+
+    .sticker-8 {
+        left: -15px;
+        top: 530px;
+    }
+
+    .sticker-9 {
+        right: 25%;
+        top: -35px;
+    }
+
+    .sticker-10 {
+        right: -15px;
+        bottom: 120px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==========================================
+     CORAZONES DEL FONDO
+     Puedes añadir más corazones si quieres.
+     ========================================== -->
+
+<div class="heart-background">
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+    <span class="heart">♥</span>
+</div>
+
+
+<!-- ==========================================
+     CONTENEDOR DE LA PÁGINA
+     ========================================== -->
+
+<div class="page-container">
+
+
+    <!-- ======================================
+         STICKERS DECORATIVOS
+
+         IMPORTANTE:
+         Sustituye las rutas de las imágenes
+         por las de tus propios archivos PNG.
+
+         Ejemplo:
+         images/sticker1.png
+
+         Los PNG pueden tener fondo transparente.
+         ====================================== -->
+
+
+    <!-- STICKER 1 -->
+    <img class="sticker sticker-1" src="images/sticker1.png" alt="Sticker 1">
+
+    <!-- STICKER 2 -->
+    <img class="sticker sticker-2" src="images/sticker2.png" alt="Sticker 2">
+
+    <!-- STICKER 3 -->
+    <img class="sticker sticker-3" src="images/sticker3.png" alt="Sticker 3">
+
+    <!-- STICKER 4 -->
+    <img class="sticker sticker-4" src="images/sticker4.png" alt="Sticker 4">
+
+    <!-- STICKER 5 -->
+    <img class="sticker sticker-5" src="images/sticker5.png" alt="Sticker 5">
+
+    <!-- STICKER 6 -->
+    <img class="sticker sticker-6" src="images/sticker6.png" alt="Sticker 6">
+
+    <!-- STICKER 7 -->
+    <img class="sticker sticker-7" src="images/sticker7.png" alt="Sticker 7">
+
+    <!-- STICKER 8 -->
+    <img class="sticker sticker-8" src="images/sticker8.png" alt="Sticker 8">
+
+    <!-- STICKER 9 -->
+    <img class="sticker sticker-9" src="images/sticker9.png" alt="Sticker 9">
+
+    <!-- STICKER 10 -->
+    <img class="sticker sticker-10" src="images/sticker10.png" alt="Sticker 10">
+
+
+    <!-- ======================================
+         CARTA PRINCIPAL
+         ====================================== -->
+
+    <main class="letter">
+
+        <div class="letter-decoration">
+            ♡ ♡ ♡
+        </div>
+
+        <!-- PUEDES CAMBIAR EL TÍTULO AQUÍ -->
+        <h1>Feliz cumple mi niña especial ♡</h1>
+
+        <!-- PUEDES CAMBIAR EL SUBTÍTULO AQUÍ -->
+        <div class="subtitle">
+            Para que sepas lo mucho que tiamo
+        </div>
+
+        <div class="separator"></div>
+
+
+        <!-- ==================================
+             TEXTO PERSONALIZADO DE LA CARTA
+
+             ESCRIBE TU CARTA AQUÍ.
+
+             Puedes añadir todos los párrafos
+             que quieras utilizando:
+
+             <p>Tu texto aquí</p>
+
+             ================================== -->
+
+        <div class="letter-content">
+
+            <p>
+                Mi niña guapa,
+            </p>
+
+            <p>
+                Feliz cumple mi niña perfecta, se que te lo digo siempre pero nunca me canso de decirte
+                que te amo cada dia mas que pasa.
+                Ya cumpliste tus dieciocho añitos ya eres una papita grande y estoy muy orgullosito de 
+                tener a la niña mas linda, creativa, mona, inteligente y bella del mundo :D
+            </p>
+
+            <p>
+                Eres el tier 4 de mi vida jusjis, espero que disfrutes tus regalitos mi niña linda 
+                y que tambien disfrutes esta cartita de amor que te ise con todo mi corasonsito y 
+                que siempre sepas que por muchos años q pasen y cumplas siempre vas a ser mi niña especial 
+                muak <3
+            </p>
+
+            <p>
+                PD: Eres lo mejor que me pasó 
+            </p>
+
+        </div>
+
+
+        <!-- ==================================
+             DESPEDIDA DE LA CARTA
+
+             CAMBIA EL TEXTO POR TU DESPEDIDA.
+             ================================== -->
+
+        <div class="signature">
+            Con todo mi amolch,
+            <br>
+            Tu wiwis ♡
+        </div>
+
+        <div class="final-heart">
+            ♥
+        </div>
+
+    </main>
+
+
+    <!-- ======================================
+         PIE DE PÁGINA
+         ====================================== -->
+
+    <div class="footer">
+        HECHO CON MUCHO AMOR Y SINGUE ♡
+    </div>
+
+</div>
+
+</body>
+</html>
